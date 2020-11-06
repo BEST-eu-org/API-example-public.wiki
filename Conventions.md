@@ -29,3 +29,12 @@ As an example, LBGs objects will be used in this section, however the same logic
   * Don't use PATCH for updating
 * Deleting an object: `DELETE /api/lbgs/lbgId`
   * Response to successful delete should have empty body
+
+# Javascript
+* Don't use `var`, use `let` and `const` instead
+  * `const` should be used for variables which will not be reassigned (you can freely manipulate a const variable with different methods though)
+  * `let` should be use for variables which will be reassigned at some point, it is usually used in loops
+* Use `let` in for loops, e.g. use `for(let lbgs of lbgs)` instead of `for(lbg of lbgs)`
+
+# Codebase structure
+
