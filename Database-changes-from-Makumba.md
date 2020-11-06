@@ -1,0 +1,2 @@
+### These are all the changes done during the development of the API and need to be done on production database when we decide to use it.
+* use autoIncrementDbTables in API utils to set primary key for each table and to make them autoincrement
