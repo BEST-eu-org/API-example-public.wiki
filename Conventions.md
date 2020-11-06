@@ -1,0 +1,1 @@
+This is an overview of the conventions used in the whole project
