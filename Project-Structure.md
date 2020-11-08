@@ -3,7 +3,7 @@ The project follows the structure nicely described in [this link](https://www.co
   * controllers
   * services
   * models
-  * test
+  * tests
 
 ### routes
 This where all the routers go. The routers' **ONLY** job is to route the request to the correct controller. That means the routers **NEVER** contain any form of logic. All `api/` routes are sent to the router in `routes/index.js` file. There they are further routed to the needed service. Each service has its own directory with a router. Each router file needs to be called `index.js`. That way you can do `require('example')` instead of `require('example/filename.js')` because `index.js` is the default filename express looks for.
@@ -19,5 +19,5 @@ Services are where 'real' work happens. All the algorithmic logic happens here. 
 Models are the representation of our database in javascript form (it's called ORM, you can google it ;). Each table is described in a model file which allows us to run functions like `Team.findAll()` after importing Team object with `request(rootPath+'models/').general_Team_`.  
 [Here](https://www.youtube.com/watch?v=VDgXAw7VynQ&t=1122s) is a nice tutorial explaining the most important concepts of Sequelize. 
 
-### test
-This is the directories where all tests go. It should resemble the structure of the routes directory. If needed multiple test files can be made for the same route.
+### tests
+This is the directories where all tests go. It should resemble the structure of the routes directory (e.g., there are also controllers, services, etc directories inside it). If needed multiple test files can be made for the same route.
