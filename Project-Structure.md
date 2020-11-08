@@ -6,7 +6,7 @@ The project follows the structure nicely described in [this link](https://www.co
   * test
 
 ### routes
-This where all the routers go. The routers' **ONLY** job is to route the request to the correct controller. That means the routers **NEVER** contain any form of logic.
+This where all the routers go. The routers' **ONLY** job is to route the request to the correct controller. That means the routers **NEVER** contain any form of logic. All `api/` routes are sent to the router in `routes/index.js` file. There they are further routed to the needed service. Each service has its own directory with a router. Each router file needs to be called `index.js`. That way you can do `require('example')` instead of `require('example/filename.js')` because `index.js` is the default filename express looks for.
 
 ### controllers
 Controllers perform the parameter verification and calls the necessary service. Controllers do have some logic, but the __real__ logic should be in the services. The controllers merely decide which actions need to be called exactly and run some validation of the received input.  
