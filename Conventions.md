@@ -12,7 +12,13 @@ This where all the routers go. The routers' **ONLY** job is to route the request
 
 ## Controllers
 Controllers perform the parameter verification and calls the necessary service. Controllers do have some logic, but the __real__ logic should be in the services. The controllers merely decide which actions need to be called exactly and run some validation of the received input.  
-**IMPORTANT:**The HTTP context should end at the controllers layer. That means that the `request` and `response` variables should not be passed further to the services. The needed data need to be extracted by controller and then passed to the required service.
+**IMPORTANT:** The HTTP context should end at the controllers layer. That means that the `request` and `response` variables should not be passed further to the services. The needed data need to be extracted by controller and then passed to the required service.
+
+## Services
+Services are where 'real' work happens. All the algorithmic logic happens here. They are also the ones which call the specific functions/queries from models/database layer. For more detailed explanation of the difference between controllers and services, check [this link](https://www.coreycleary.me/what-is-the-difference-between-controllers-and-services-in-node-rest-apis/).
+
+## Models
+Models are the representation of our database in javascript form (it's called ORM, you can google it ;). Each table is described in a model file which allows us to run functions like `Team.findAll()` after importing Team object with `request(rootPath+'models/').general_Team_`
 
 # Database
 ### We are using Sequelize library to access our database. A nice tutorial on how to use it can be found [here](https://www.youtube.com/watch?v=VDgXAw7VynQ&t=1122s) (the definition of all models and connection with the databse is taken care of automagically, so you should just focus on how to run queries for start).
