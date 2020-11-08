@@ -1,19 +1,24 @@
 This is an overview of the conventions used in the whole project
 
-# Database
-* Import db query function with `const dbUtils = require(rootPath + 'utils/').db;` and use it with `dbUtils.runQuery(query_string).`
-* In case you are using user provided parameters in a query (e.g., username, password, etc.), **ALWAYS** provide them using values array in runQuery function.  
-    Example:
-    ```javascript
-    const name = req.body.name;
-    const desc = req.body.desc;
-    const handBookLink = req.body.handBookLink;
-    const q = "INSERT INTO best_internal_eec_competition_Category_ (`name_`, `description_`, `handBookLink_`) VALUES (?, ?, ?)";
-    const vals = [name, desc, handBookLink];
-    dbUtils.runQuery(q,vals).then( result => { ... }
-    ```
-* don't specify database name in the query - use `SELECT * FROM general_Team_` instead of `SELECT * FROM api_project.general_Team_`
+# Project structure
+#### The project follows the structure nicely described in [this link](https://www.coreycleary.me/project-structure-for-an-express-rest-api-when-there-is-no-standard-way/). The four main directories of the repository are:
+  * routes
+  * controllers
+  * services
+  * models
 
+## Routes
+This where all the routers go. The routers' **ONLY** job is to route the request to the correct controller. That means the routers **NEVER** contain any form of logic.
+
+## Controllers
+Controllers perform the parameter verification and calls the necessary service. Controllers do have some logic, but the __real__ logic should be in the services. The controllers merely decide which actions need to be called exactly and run some validation of the received input.  
+**IMPORTANT:**The HTTP context should end at the controllers layer. That means that the `request` and `response` variables should not be passed further to the services. The needed data need to be extracted by controller and then passed to the required service.
+
+# Database
+### We are using Sequelize library to access our database. A nice tutorial on how to use it can be found [here](https://www.youtube.com/watch?v=VDgXAw7VynQ&t=1122s) (the definition of all models and connection with the databse is taken care of automagically, so you should just focus on how to run queries for start).
+* All model objects are located in `models` directory in root of the repository
+* You should import all objects with `request(rootPath + 'models/').tableName`
+* Pagination is very easy with sequelize using `offset` and `limit` options, so be sure to use it!
 
 # HTTP methods
 As an example, LBGs objects will be used in this section, however the same logic applies for  any object you might be working with
