@@ -12,15 +12,20 @@ As an example, LBGs objects will be used in this section, however the same logic
 * Listing multiple objects: `GET /api/lbgs?queryParam1="foo"&queryParam="bar"`
   * Notice the `lbgs` is plural because this endpoint concerns multiple lbgs
   * queryParams are used to list only certain subset of objects, e.g. `/api/lbgs?country=BE` would list all lbgs from Belgium
-  * returned object should be paginated
+  * Returned object should be paginated
+  * Method in controller file handling this should be called `list`
 * Getting information about one object: `GET /api/lbgs/lbgId`
+  * Method in controller file handling this should be called `get`
 * Creating new object: `POST /api/lbgs/` with an object resource in the body of the request
   * Response to a successful creation of new object should contain the said object in the body
+  * Method in controller file handling this should be called `create`
 * Updating an existing object: `PUT /api/lbgs/lbgId` with an updated object in the body
   * Body should contain WHOLE object, not just updated fields
   * Don't use PATCH for updating
+  * Method in controller file handling this should be called `update`
 * Deleting an object: `DELETE /api/lbgs/lbgId`
   * Response to successful delete should have empty body
+  * Method in controller file handling this should be called `delete`
 
 # Javascript
 * Don't use `var`, use `let` and `const` instead
