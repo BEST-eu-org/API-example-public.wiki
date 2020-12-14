@@ -31,7 +31,8 @@
 | [passpor1](https://www.youtube.com/watch?v=-RCnNyD0L-s), [passport2](https://www.youtube.com/watch?v=6FOq4cUdH8k&t=4497s) | How to make a login system in node js with passport library. Both videos describe similar content, however they have a bit different approaches, so depending on the personal preference, one might be better than the other for you.|
 | [What is JWT](https://www.youtube.com/watch?v=7Q17ubqLfaM), [JWT implementation1](https://www.youtube.com/watch?v=mbsmsi7l3r4&t=936s), [JWT implementation2](https://www.youtube.com/watch?v=7nafaH9SddU) | JWT enables you to keep user in session without having to save anything at the server side.|
 | [User Roles](https://www.youtube.com/watch?v=jI4K7L-LI58&) | How to manage different user roles and access rights. |
-
+| [openssl tutorial](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) | Extensive set of tutorials explaining how openssl works and how to create certs with it|
+| [SSL cert chain with openssl](https://www.youtube.com/watch?v=KXi3-3dEb8k) | Very nice hands-on video showing how to create a chain of SSL certificates. |
 
 
 
